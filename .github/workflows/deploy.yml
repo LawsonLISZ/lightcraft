@@ -24,7 +24,6 @@ jobs:
         with:
           path: lightcraft
 
-      # 拉取官方字体库，确保界面 UI 与照片元数据面板文字正常渲染
       - name: Checkout Craft Fonts 字体库
         uses: actions/checkout@v4
         with:
@@ -48,7 +47,8 @@ jobs:
         working-directory: lightcraft/apps/lightcraft-web
         env:
           CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
-        run: trunk build --release --public-url /lightcraft/ --dist ${{ github.workspace }}/dist-web
+        # 新增 --filehash false 禁用文件名哈希，确保生成 lightcraft_web.js
+        run: trunk build --release --filehash false --public-url /lightcraft/ --dist ${{ github.workspace }}/dist-web
 
       - name: 上传构建产物
         uses: actions/upload-pages-artifact@v3
