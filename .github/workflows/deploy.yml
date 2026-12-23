@@ -47,8 +47,13 @@ jobs:
         working-directory: lightcraft/apps/lightcraft-web
         env:
           CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
-        # 新增 --filehash false 禁用文件名哈希，确保生成 lightcraft_web.js
         run: trunk build --release --filehash false --public-url /lightcraft/ --dist ${{ github.workspace }}/dist-web
+
+      - name: 兼容连字符与下划线文件名
+        working-directory: dist-web
+        run: |
+          cp lightcraft-web.js lightcraft_web.js
+          cp lightcraft-web_bg.wasm lightcraft_web_bg.wasm
 
       - name: 上传构建产物
         uses: actions/upload-pages-artifact@v3
